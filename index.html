@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detailed GATE 2026 CS/IT Syllabus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- This web application is a single-page reference for the GATE CS/IT syllabus. It uses a responsive, dark-themed design with a fixed sidebar for navigation on desktop. For mobile devices, a hamburger menu icon (☰) appears, which opens a full-screen navigation menu. All syllabus content is pre-loaded, and a small JavaScript snippet dynamically highlights the current section as the user scrolls. A simple doughnut chart provides a quick visual overview of the exam's mark distribution. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+            border-radius: 0.375rem;
+            line-height: 1.4;
+        }
+        .nav-link.active {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+        }
+        .card {
+            background-color: #1e293b;
+            border-color: #475569;
+        }
+        .content-section {
+            padding-bottom: 4rem;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 40vh;
+        }
+        ul.gate-list {
+            list-style: disc;
+            padding-left: 20px;
+        }
+        ul.gate-list ul {
+            list-style: circle;
+            padding-left: 20px;
+        }
+        ul.gate-list ul ul {
+            list-style: square;
+            padding-left: 20px;
+        }
+        .mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        .mobile-menu.is-visible {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="text-slate-300">
+
+    <div id="app" class="flex flex-col h-screen">
+        <header class="bg-slate-900 shadow-md w-full p-4 border-b border-gray-700 flex justify-between items-center">
+            <h1 class="text-xl md:text-3xl font-bold text-blue-400">Comprehensive GATE CS/IT Syllabus</h1>
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </header>
+
+        <div class="flex flex-1 overflow-hidden">
+            <aside id="sidebar" class="w-1/4 md:w-1/5 lg:w-1/6 bg-slate-900 border-r border-gray-700 p-4 overflow-y-auto hidden md:block">
+                <nav>
+                    <h2 class="text-lg font-semibold mb-3 text-slate-300">Syllabus Sections</h2>
+                    <ul id="desktop-nav-links">
+                        <li><a href="#overview" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">Exam Overview</a></li>
+                        <li><a href="#ga-section" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">1. General Aptitude</a></li>
+                        <li><a href="#verbal-apt" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">1.1 Verbal Aptitude</a></li>
+                        <li><a href="#quantitative-apt" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">1.2 Quantitative Aptitude</a></li>
+                        <li><a href="#analytical-apt" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">1.3 Analytical Aptitude</a></li>
+                        <li><a href="#spatial-apt" class="nav-link block p-2 mb-2 pl-6 text-slate-400 hover:bg-slate-800">1.4 Spatial Aptitude</a></li>
+
+                        <li><a href="#eng-math" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">2. Engineering Mathematics</a></li>
+                        <li><a href="#discrete-math" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">2.1 Discrete Mathematics</a></li>
+                        <li><a href="#linear-algebra" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">2.2 Linear Algebra</a></li>
+                        <li><a href="#calculus" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">2.3 Calculus</a></li>
+                        <li><a href="#probability-stats" class="nav-link block p-2 mb-2 pl-6 text-slate-400 hover:bg-slate-800">2.4 Probability & Stats</a></li>
+
+                        <li><a href="#digital-logic" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">3. Digital Logic</a></li>
+                        <li><a href="#coa" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">4. Comp. Org. & Arch.</a></li>
+                        <li><a href="#prog-ds" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">5. Prog. & Data Structures</a></li>
+                        <li><a href="#algorithms" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">6. Algorithms</a></li>
+                        <li><a href="#toc" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">7. Theory of Computation</a></li>
+                        <li><a href="#compiler-design" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">8. Compiler Design</a></li>
+                        <li><a href="#os" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">9. Operating System</a></li>
+                        <li><a href="#databases" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">10. Databases</a></li>
+                        <li><a href="#cn" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">11. Computer Networks</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 w-full h-full bg-slate-900 z-50 overflow-y-auto p-6 md:hidden">
+                <button id="close-menu-button" class="absolute top-4 right-4 p-2 rounded-lg text-slate-300 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                <nav class="mt-8">
+                    <h2 class="text-lg font-semibold mb-3 text-slate-300">Syllabus Sections</h2>
+                    <ul id="mobile-nav-links">
+                        <li><a href="#overview" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">Exam Overview</a></li>
+                        <li><a href="#ga-section" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">1. General Aptitude</a></li>
+                        <li><a href="#verbal-apt" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">1.1 Verbal Aptitude</a></li>
+                        <li><a href="#quantitative-apt" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">1.2 Quantitative Aptitude</a></li>
+                        <li><a href="#analytical-apt" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">1.3 Analytical Aptitude</a></li>
+                        <li><a href="#spatial-apt" class="nav-link block p-2 mb-2 pl-6 text-slate-400 hover:bg-slate-800">1.4 Spatial Aptitude</a></li>
+
+                        <li><a href="#eng-math" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">2. Engineering Mathematics</a></li>
+                        <li><a href="#discrete-math" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">2.1 Discrete Mathematics</a></li>
+                        <li><a href="#linear-algebra" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">2.2 Linear Algebra</a></li>
+                        <li><a href="#calculus" class="nav-link block p-2 pl-6 text-slate-400 hover:bg-slate-800">2.3 Calculus</a></li>
+                        <li><a href="#probability-stats" class="nav-link block p-2 mb-2 pl-6 text-slate-400 hover:bg-slate-800">2.4 Probability & Stats</a></li>
+
+                        <li><a href="#digital-logic" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">3. Digital Logic</a></li>
+                        <li><a href="#coa" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">4. Comp. Org. & Arch.</a></li>
+                        <li><a href="#prog-ds" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">5. Prog. & Data Structures</a></li>
+                        <li><a href="#algorithms" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">6. Algorithms</a></li>
+                        <li><a href="#toc" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">7. Theory of Computation</a></li>
+                        <li><a href="#compiler-design" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">8. Compiler Design</a></li>
+                        <li><a href="#os" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">9. Operating System</a></li>
+                        <li><a href="#databases" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">10. Databases</a></li>
+                        <li><a href="#cn" class="nav-link block p-2 mb-2 text-slate-400 hover:bg-slate-800">11. Computer Networks</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+                <div id="overview" class="mb-10 text-center">
+                    <h2 class="text-2xl font-semibold mb-4 text-blue-300">Exam Overview</h2>
+                    <p class="mt-4 text-slate-400 max-w-2xl mx-auto">This chart provides a quick visual overview of the mark distribution for the GATE 2026 CS exam.</p>
+                    <div class="chart-container my-8">
+                        <canvas id="cs-chart"></canvas>
+                    </div>
+                    <div class="card p-6 rounded-lg shadow-sm border mt-8 text-left">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">Comprehensive Detailed Syllabus for GATE Computer Science and Information Technology (CS/IT)</h2>
+                        <ul class="list-disc list-inside space-y-2 text-slate-400">
+                            <li><strong>Total Marks</strong>: 100</li>
+                            <li><strong>Duration</strong>: 3 hours</li>
+                            <li><strong>Sections</strong>: General Aptitude (GA): 15 marks (mandatory); Subject-specific (CS/IT): 85 marks (including Engineering Mathematics ~13 marks)</li>
+                            <li><strong>Question Types</strong>: Multiple Choice Questions (MCQs), Multiple Select Questions (MSQs), and Numerical Answer Type (NAT) questions.</li>
+                            <li><strong>Negative Marking</strong>: For 1-mark MCQs: -1/3; for 2-mark MCQs: -2/3; no negative for MSQs or NAT.</li>
+                            <li><strong>Weightage</strong>: Varies slightly year-to-year, but typically: Algorithms & Data Structures (20-25%), Operating Systems (10-15%), Databases (10-15%), Computer Networks (10-15%), Theory of Computation (10-15%), Compiler Design (5-10%), Digital Logic (5-10%), Computer Organization (10-15%), Engineering Mathematics (13-15%).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="space-y-10">
+                    <section id="ga-section" class="content-section">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">1. General Aptitude (15 Marks)</h2>
+                        <p class="mb-4 text-slate-400">This section tests verbal, quantitative, analytical, and spatial skills. It is common to all GATE papers and focuses on basic reasoning abilities.</p>
+                        <div id="verbal-apt" class="card p-6 rounded-lg shadow-sm border mb-6">
+                            <h3 class="font-bold text-xl mb-3 text-slate-200">1.1 Verbal Aptitude</h3>
+                            <ul class="gate-list text-slate-400 space-y-4">
+                                <li><strong>Basic English Grammar</strong>
+                                    <ul class="mt-2 space-y-1">
+                                        <li><strong>Tenses</strong>: Simple, continuous, perfect, perfect continuous forms for present, past, and future; Usage in active and passive voice</li>
+                                        <li><strong>Articles</strong>: Definite (the) and indefinite (a/an) articles; Omission of articles</li>
+                                        <li><strong>Adjectives</strong>: Degrees of comparison (positive, comparative, superlative); Order of adjectives in sentences</li>
+                                        <li><strong>Prepositions</strong>: Prepositions of time, place, direction, and manner; Common errors (e.g., in/on/at, to/for/with)</li>
+                                        <li><strong>Conjunctions</strong>: Coordinating (and, but, or, so), subordinating (although, because, if), correlative (either...or, neither...nor)</li>
+                                        <li><strong>Verb-Noun Agreement</strong>: Subject-verb agreement rules (singular/plural, collective nouns, indefinite pronouns); Agreement with compound subjects</li>
+                                        <li><strong>Other Parts of Speech</strong>: Pronouns (personal, possessive, reflexive, relative); Adverbs (manner, place, time, degree); Interjections and determiners</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Basic Vocabulary</strong>
+                                    <ul class="mt-2 space-y-1">
+                                        <li><strong>Words</strong>: Synonyms and antonyms; Root words, prefixes, and suffixes (e.g., un-, re-, -able, -ism)</li>
+                                        <li><strong>Idioms</strong>: Common idioms (e.g., "kick the bucket," "piece of cake"); Contextual usage and origins</li>
+                                        <li><strong>Phrases in Context</strong>: Phrasal verbs (e.g., give up, look into); Collocations (e.g., make a decision, heavy rain)</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Reading and Comprehension</strong>: Passage types: factual, inferential, analytical; Identifying main ideas, supporting details, tone, and purpose; Drawing inferences, summarizing, and paraphrasing</li>
+                                <li><strong>Narrative Sequencing</strong>: Arranging events in logical order; Identifying chronological, cause-effect, or problem-solution sequences</li>
+                            </ul>
+                        </div>
+                        <div id="quantitative-apt" class="card p-6 rounded-lg shadow-sm border mb-6">
+                            <h3 class="font-bold text-xl mb-3 text-slate-200">1.2 Quantitative Aptitude</h3>
+                            <ul class="gate-list text-slate-400 space-y-4">
+                                <li><strong>Data Interpretation</strong>
+                                    <ul class="mt-2 space-y-1">
+                                        <li><strong>Data Graphs</strong>: Bar Graphs: Simple, stacked, grouped; interpreting trends and comparisons; Pie Charts: Percentage distribution, sector calculations; Other Graphs Representing Data: Line graphs, histograms, scatter plots</li>
+                                        <li><strong>2- and 3-Dimensional Plots</strong>: Coordinate geometry interpretations; Volume and area estimations from 3D representations</li>
+                                        <li><strong>Maps</strong>: Distance calculations, route optimizations</li>
+                                        <li><strong>Tables</strong>: Tabular data analysis, row/column sums, averages, ratios</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Numerical Computation and Estimation</strong>
+                                    <ul class="mt-2 space-y-1">
+                                        <li><strong>Ratios</strong>: Simplification, equivalent ratios, proportions</li>
+                                        <li><strong>Percentages</strong>: Percentage increase/decrease, profit/loss percentages</li>
+                                        <li><strong>Powers</strong>: Laws of exponents, square/cube roots</li>
+                                        <li><strong>Exponents and Logarithms</strong>: Exponential growth/decay, log properties (change of base, log equations); Exponent formulas $(a^m * a^n = a^{m+n}, etc.)$; Logarithm formulas $(log(ab) = log a + log b, etc.)$</li>
+                                        <li><strong>Permutations and Combinations</strong>: Fundamental principle of counting; Permutations (with/without repetition), combinations (binomial coefficients)</li>
+                                        <li><strong>Series</strong>: Arithmetic progression (AP), geometric progression (GP), harmonic progression (HP); Sum formulas for finite/infinite series</li>
+                                        <li><strong>Mensuration</strong>: Area, perimeter, volume of 2D/3D shapes (circle, triangle, rectangle, sphere, cylinder, cone); Surface area calculations</li>
+                                        <li><strong>Geometry</strong>: Properties of triangles, quadrilaterals, circles (angles, theorems like Pythagoras, congruence); Coordinate geometry (distance formula, section formula)</li>
+                                        <li><strong>Elementary Statistics</strong>: Measures of central tendency (mean, median, mode); Measures of dispersion (variance, standard deviation, range)</li>
+                                        <li><strong>Probability</strong>: Basic probability rules (addition, multiplication); Conditional probability, independent events</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div id="analytical-apt" class="card p-6 rounded-lg shadow-sm border mb-6">
+                            <h3 class="font-bold text-xl mb-3 text-slate-200">1.3 Analytical Aptitude</h3>
+                            <ul class="gate-list text-slate-400 space-y-4">
+                                <li><strong>Logic</strong>: Deduction (syllogisms, logical conclusions from premises); Induction (generalizing from specifics)</li>
+                                <li><strong>Analogy</strong>: Word analogies, number analogies, figure analogies</li>
+                                <li><strong>Numerical Relations and Reasoning</strong>: Number series, coding-decoding, blood relations; Mathematical puzzles (e.g., missing numbers in matrices)</li>
+                            </ul>
+                        </div>
+                        <div id="spatial-apt" class="card p-6 rounded-lg shadow-sm border mb-6">
+                            <h3 class="font-bold text-xl mb-3 text-slate-200">1.4 Spatial Aptitude</h3>
+                            <ul class="gate-list text-slate-400 space-y-4">
+                                <li><strong>Transformation of Shapes</strong>: Translation (shifting position); Rotation (clockwise/anticlockwise by angles like $90^\circ$, $180^\circ$); Scaling (enlargement/reduction); Mirroring (horizontal/vertical flips); Assembling (fitting pieces into wholes); Grouping (classifying shapes by properties)</li>
+                                <li><strong>Paper Folding</strong>: Visualizing folds and resulting patterns; Punch-hole patterns after folding</li>
+                                <li><strong>Cutting</strong>: Predicting shapes after cuts (straight, curved)</li>
+                                <li><strong>Patterns in 2 and 3 Dimensions</strong>: 2D patterns: Sequences, embedded figures; 3D patterns: Cube/dice rotations, net diagrams, orthographic projections</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section id="eng-math" class="content-section">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">2. Engineering Mathematics (Approximately 13 Marks)</h2>
+                        <p class="mb-4 text-slate-400">This section covers mathematical foundations essential for CS/IT concepts.</p>
+                        <div id="discrete-math" class="card p-6 rounded-lg shadow-sm border mb-6">
+                            <h3 class="font-bold text-xl mb-3 text-slate-200">2.1 Discrete Mathematics</h3>
+                            <ul class="gate-list text-slate-400 space-y-4">
+                                <li><strong>Propositional and First-Order Logic</strong>
+                                    <ul class="mt-2 space-y-1">
+                                        <li><strong>Propositional Logic</strong>: Propositions and connectives (AND, OR, NOT, IMPLIES, IFF); Truth tables, tautologies, contradictions; Logical equivalences (De Morgan's laws, distributive laws); Normal forms: Conjunctive Normal Form (CNF), Disjunctive Normal Form (DNF); Satisfiability and validity</li>
+                                        <li><strong>First-Order Logic</strong>: Predicates, quantifiers (universal $\forall$, existential $\exists$); Nested quantifiers, free and bound variables; Logical inferences, Skolemization</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Sets</strong>: Basic operations (union, intersection, difference, complement, Cartesian product); Set properties (subsets, power sets, countable/uncountable sets); Set identities and proofs; Venn diagrams for set relations</li>
+                                <li><strong>Relations</strong>: Types (reflexive, symmetric, transitive, antisymmetric, equivalence, partial order); Representations (matrix, digraph); Closure properties (reflexive, symmetric, transitive closures); Equivalence classes, partitions; Binary relations, functions as relations</li>
+                                <li><strong>Functions</strong>: Types (injective, surjective, bijective, invertible); Composition, inverse functions; Cardinality and countability (pigeonhole principle)</li>
+                                <li><strong>Partial Orders and Lattices</strong>: Partial orders (posets, Hasse diagrams, chains, antichains); Lattices (meet, join, bounded lattices, distributive lattices); Modular lattices, complemented lattices</li>
+                                <li><strong>Monoids</strong>: Definition (associative binary operation with identity); Submonoids, homomorphisms</li>
+                                <li><strong>Groups</strong>: Definition (monoid with inverses); Subgroups, cosets, Lagrange's theorem; Normal subgroups, quotient groups; Group homomorphisms, isomorphisms; Abelian groups, cyclic groups</li>
+                                <li><strong>Graphs</strong>
+                                    <ul class="mt-2 space-y-1">
+                                        <li>Basic concepts (vertices, edges, directed/undirected, simple/multigraphs); Degree, paths, cycles, connected components</li>
+                                        <li><strong>Connectivity</strong>: Vertex/edge connectivity, articulation points, bridges</li>
+                                        <li><strong>Matching</strong>: Perfect matching, maximum matching (Hall's theorem); Bipartite matching algorithms (e.g., Hungarian method basics)</li>
+                                        <li><strong>Coloring</strong>: Chromatic number, graph coloring theorems (Brooks' theorem); Planar graphs (Kuratowski's theorem)</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Combinatorics</strong>
+                                    <ul class="mt-2 space-y-1">
+                                        <li><strong>Counting</strong>: Basic counting principles (addition, multiplication); Inclusion-exclusion principle; Binomial theorem, multinomial coefficients</li>
+                                        <li><strong>Recurrence Relations</strong>: Linear homogeneous/non-homogeneous recurrences; Solving using characteristic equations, generating functions</li>
+                                        <li><strong>Generating Functions</strong>: Ordinary generating functions for sequences; Exponential generating functions; Applications to counting problems (partitions, permutations)</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div id="linear-algebra" class="card p-6 rounded-lg shadow-sm border mb-6">
+                            <h3 class="font-bold text-xl mb-3 text-slate-200">2.2 Linear Algebra</h3>
+                            <ul class="gate-list text-slate-400 space-y-4">
+                                <li><strong>Matrices</strong>: Types (square, symmetric, skew-symmetric, orthogonal, diagonal); Operations (addition, multiplication, transpose, inverse); Rank, nullity, trace, determinant properties</li>
+                                <li><strong>Determinants</strong>: Calculation ($2 \times 2$, $3 \times 3$, cofactor expansion); Properties (effect of row operations, determinant of product); Applications to invertibility</li>
+                                <li><strong>System of Linear Equations</strong>: Consistency and uniqueness (rank-nullity theorem); Gaussian elimination, row echelon form; Homogeneous systems, trivial/non-trivial solutions</li>
+                                <li><strong>Eigenvalues and Eigenvectors</strong>: Characteristic equation, algebraic/geometric multiplicity; Diagonalization (conditions for diagonalizable matrices); Cayley-Hamilton theorem; Applications to powers of matrices</li>
+                                <li><strong>LU Decomposition</strong>: Lower-upper triangular factorization; Solving systems using LU (forward/backward substitution); Pivoting for numerical stability</li>
+                            </ul>
+                        </div>
+                        <div id="calculus" class="card p-6 rounded-lg shadow-sm border mb-6">
+                            <h3 class="font-bold text-xl mb-3 text-slate-200">2.3 Calculus</h3>
+                            <ul class="gate-list text-slate-400 space-y-4">
+                                <li><strong>Limits</strong>: Definition, one-sided limits, infinite limits; Limit laws, squeeze theorem; Continuity at a point, types of discontinuities</li>
+                                <li><strong>Continuity and Differentiability</strong>: Continuous functions (intermediate value theorem); Differentiable functions, rules (chain, product, quotient); Higher-order derivatives</li>
+                                <li><strong>Maxima and Minima</strong>: Critical points, first/second derivative tests; Local/global extrema, constrained optimization (Lagrange multipliers basics)</li>
+                                <li><strong>Mean Value Theorem</strong>: Rolle's theorem, Lagrange's mean value theorem; Applications to inequalities, approximations</li>
+                                <li><strong>Integration</strong>: Definite/indefinite integrals, fundamental theorem of calculus; Techniques (substitution, integration by parts, partial fractions); Improper integrals, area under curves</li>
+                            </ul>
+                        </div>
+                        <div id="probability-stats" class="card p-6 rounded-lg shadow-sm border mb-6">
+                            <h3 class="font-bold text-xl mb-3 text-slate-200">2.4 Probability and Statistics</h3>
+                            <ul class="gate-list text-slate-400 space-y-4">
+                                <li><strong>Random Variables</strong>: Discrete/continuous random variables; Probability mass function (PMF), probability density function (PDF); Cumulative distribution function (CDF); Expected value, variance, moments</li>
+                                <li><strong>Uniform Distribution</strong>: Discrete uniform (equal probability); Continuous uniform (on interval $[a,b]$)</li>
+                                <li><strong>Normal Distribution</strong>: Standard normal (mean 0, variance 1), z-scores; Properties (symmetry, 68-95-99.7 rule); Central limit theorem applications</li>
+                                <li><strong>Exponential Distribution</strong>: Memoryless property; Parameter $\lambda$ (rate), mean $1/\lambda$</li>
+                                <li><strong>Poisson Distribution</strong>: For rare events, parameter $\lambda$ (mean and variance); Poisson process basics</li>
+                                <li><strong>Binomial Distribution</strong>: Parameters $n$ (trials), $p$ (success probability); Mean $np$, variance $np(1-p)$; Approximation to normal/Poisson</li>
+                                <li><strong>Mean, Median, Mode, and Standard Deviation</strong>: Calculations for grouped/ungrouped data; Skewness and kurtosis basics</li>
+                                <li><strong>Conditional Probability</strong>: Definition $P(A|B) = P(A \cap B)/P(B)$; Independence $(P(A \cap B) = P(A)P(B))$</li>
+                                <li><strong>Bayes Theorem</strong>: Posterior probability updates; Applications to prior/likelihood</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section id="digital-logic" class="content-section">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">3. Digital Logic (5-10 Marks)</h2>
+                        <ul class="gate-list text-slate-400 space-y-4">
+                            <li><strong>Boolean Algebra</strong>: Axioms and theorems (identity, commutative, distributive, absorption); De Morgan's theorems; Simplification using Boolean laws; Canonical forms (sum-of-products, product-of-sums)</li>
+                            <li><strong>Combinational Circuits</strong>: Logic gates (AND, OR, NOT, NAND, NOR, XOR, XNOR); Adders (half, full, ripple carry, carry look-ahead); Subtractors, multiplexers, demultiplexers, encoders, decoders; Comparators, parity generators/checkers</li>
+                            <li><strong>Sequential Circuits</strong>: Flip-flops (SR, JK, D, T; edge-triggered, level-triggered); Counters (synchronous/asynchronous, up/down, ring, Johnson); Shift registers (SISO, SIPO, PISO, PIPO); Finite state machines (Mealy, Moore models)</li>
+                            <li><strong>Minimization</strong>: Karnaugh maps (K-maps for 2-6 variables); Quine-McCluskey method for tabular minimization; Don't cares in minimization</li>
+                            <li><strong>Number Representations</strong>: Binary, octal, hexadecimal conversions; Signed representations (sign-magnitude, 1's complement, 2's complement); Excess-3, Gray code</li>
+                            <li><strong>Computer Arithmetic</strong>
+                                <ul class="mt-2 space-y-1">
+                                    <li><strong>Fixed Point</strong>: Addition/subtraction in binary; Overflow detection</li>
+                                    <li><strong>Floating Point</strong>: IEEE 754 standard (single/double precision: sign, exponent, mantissa); Normalization, bias, underflow/overflow</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <section id="coa" class="content-section">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">4. Computer Organization and Architecture (10-15 Marks)</h2>
+                        <ul class="gate-list text-slate-400 space-y-4">
+                            <li><strong>Machine Instructions and Addressing Modes</strong>: Instruction formats (0-address, 1-address, 2-address, 3-address); Addressing modes (immediate, direct, indirect, register, indexed, base, relative, auto-increment/decrement)</li>
+                            <li><strong>ALU, Data-Path, and Control Unit</strong>: ALU operations (arithmetic, logical, shift); Data-path components (registers, buses, multiplexers); Control unit design (hardwired vs. microprogrammed); Microinstructions, sequencing</li>
+                            <li><strong>Instruction Pipelining</strong>: Pipeline stages (fetch, decode, execute, memory access, write-back); Speedup, throughput, efficiency</li>
+                            <li><strong>Pipeline Hazards</strong>: Structural hazards (resource conflicts); Data hazards (RAW, WAR, WAW; forwarding, stalling); Control hazards (branching; prediction, delayed branching)</li>
+                            <li><strong>Memory Hierarchy</strong>
+                                <ul class="mt-2 space-y-1">
+                                    <li><strong>Levels</strong>: Registers, cache, main memory, secondary storage</li>
+                                    <li><strong>Cache</strong>: Mapping (direct, associative, set-associative); Replacement policies (LRU, FIFO, random); Write policies (write-through, write-back); Cache coherence (in multiprocessors)</li>
+                                    <li><strong>Main Memory</strong>: RAM (SRAM, DRAM), ROM types; Memory interleaving</li>
+                                    <li><strong>Secondary Storage</strong>: Disk structure (tracks, sectors, cylinders); Access time (seek, rotational latency, transfer)</li>
+                                </ul>
+                            </li>
+                            <li><strong>I/O Interface</strong>
+                                <ul class="mt-2 space-y-1">
+                                    <li><strong>Interrupt Mode</strong>: Polled vs. interrupt-driven I/O; Interrupt types (maskable, non-maskable, vectored); Priority resolution (daisy chain, parallel)</li>
+                                    <li><strong>DMA Mode</strong>: DMA controller, cycle stealing, burst mode; Handshaking, fly-by DMA</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </section>
+                    
+                    <section id="prog-ds" class="content-section">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">5. Programming and Data Structures (10-15 Marks)</h2>
+                        <ul class="gate-list text-slate-400 space-y-4">
+                            <li><strong>Programming in C</strong>: Basics (data types, operators, control structures: if-else, switch, loops); Functions (call by value/reference, recursion); Pointers (pointer arithmetic, arrays/structures with pointers); Strings, file handling (fopen, fread, fwrite); Preprocessor directives (#define, #include)</li>
+                            <li><strong>Recursion</strong>: Base case, recursive case; Tail recursion, recursion tree analysis; Applications (factorial, Fibonacci, tree traversals)</li>
+                            <li><strong>Arrays</strong>: 1D/2D/multidimensional arrays; Row-major/column-major storage; Operations (insertion, deletion, searching)</li>
+                            <li><strong>Stacks</strong>: Operations (push, pop, peek); Array/linked list implementation; Applications (expression evaluation, parenthesis matching, function calls)</li>
+                            <li><strong>Queues</strong>: Operations (enqueue, dequeue); Types (simple, circular, priority, deque); Array/linked list implementation; Applications (BFS, scheduling)</li>
+                            <li><strong>Linked Lists</strong>: Singly linked (insertion, deletion, reversal); Doubly linked (bidirectional traversal); Circular linked; Applications (polynomials, adjacency lists)</li>
+                            <li><strong>Trees</strong>: Binary trees (preorder, inorder, postorder traversals); Tree properties (height, depth, balanced trees); Operations (insertion, deletion, searching)</li>
+                            <li><strong>Binary Search Trees (BST)</strong>: Properties (left < root < right); Operations (insert, delete, search, min/max); Inorder traversal for sorted order; AVL trees (rotations for balance)</li>
+                            <li><strong>Binary Heaps</strong>: Min-heap/max-heap; Heapify, build-heap; Operations (insert, extract-min/max); Applications (priority queues, heapsort)</li>
+                            <li><strong>Graphs</strong>: Representations (adjacency matrix, adjacency list); Types (directed/undirected, weighted/unweighted); Operations (addition/removal of vertices/edges)</li>
+                        </ul>
+                    </section>
+                    
+                    <section id="algorithms" class="content-section">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">6. Algorithms (20-25 Marks)</h2>
+                        <ul class="gate-list text-slate-400 space-y-4">
+                            <li><strong>Searching</strong>: Linear search ($O(n)$); Binary search ($O(log n)$, on sorted arrays); Hash-based search</li>
+                            <li><strong>Sorting</strong>: Comparison-based (bubble, selection, insertion, merge, quick, heap); Time/space complexities, stability; Non-comparison (counting, radix, bucket)</li>
+                            <li><strong>Hashing</strong>: Hash functions (division, multiplication); Collision resolution (chaining, open addressing: linear/quadratic probing, double hashing); Load factor, rehashing</li>
+                            <li><strong>Asymptotic Worst-Case Time and Space Complexity</strong>: Big-O, Omega, Theta notations; Best/average/worst cases; Master theorem for recurrences</li>
+                            <li><strong>Algorithm Design Techniques</strong>
+                                <ul class="mt-2 space-y-1">
+                                    <li><strong>Greedy</strong>: Activity selection, fractional knapsack, Huffman coding; Proof of optimality (greedy choice property, optimal substructure)</li>
+                                    <li><strong>Dynamic Programming</strong>: Memoization vs. tabulation; 0/1 knapsack, longest common subsequence (LCS), matrix chain multiplication; Optimal substructure, overlapping subproblems</li>
+                                    <li><strong>Divide-and-Conquer</strong>: Merge sort, quick sort, binary search; Recurrence relations ($T(n) = aT(n/b) + f(n)$)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Graph Traversals</strong>: Depth-First Search (DFS: stack/recursion); Breadth-First Search (BFS: queue); Applications (cycle detection, topological sort)</li>
+                            <li><strong>Minimum Spanning Trees</strong>: Kruskal's algorithm (union-find with path compression/rank); Prim's algorithm (priority queue); Properties (cut property, cycle property)</li>
+                            <li><strong>Shortest Paths</strong>: Dijkstra's (non-negative weights, greedy); Bellman-Ford (handles negative weights, detects cycles); Floyd-Warshall (all-pairs); Johnson's algorithm for sparse graphs</li>
+                        </ul>
+                    </section>
+                    
+                    <section id="toc" class="content-section">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">7. Theory of Computation (10-15 Marks)</h2>
+                        <ul class="gate-list text-slate-400 space-y-4">
+                            <li><strong>Regular Expressions and Finite Automata</strong>: Regular Expressions (union, concatenation, Kleene star); Finite Automata (DFA, NFA, epsilon-NFA); Conversion (RE to FA, FA to RE); Minimization of DFA</li>
+                            <li><strong>Context-Free Grammars and Push-Down Automata</strong>: Grammars (productions, derivations, parse trees); Chomsky normal form (CNF), Greibach normal form (GNF); Push-Down Automata (deterministic/non-deterministic); Acceptance by final state/empty stack</li>
+                            <li><strong>Regular and Context-Free Languages</strong>: Properties (closure under union, concatenation, intersection, complement, reversal); Pumping lemma for regular languages; Pumping lemma for context-free languages</li>
+                            <li><strong>Turing Machines</strong>: Standard TM (tape, states, transitions); Variants (multi-tape, non-deterministic); Halting problem; Recursive and recursively enumerable languages</li>
+                            <li><strong>Undecidability</strong>: Undecidable problems (Post correspondence, Rice's theorem); Reducibility; Chomsky hierarchy (type 0-3 languages)</li>
+                        </ul>
+                    </section>
+                    
+                    <section id="compiler-design" class="content-section">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">8. Compiler Design (5-10 Marks)</h2>
+                        <ul class="gate-list text-slate-400 space-y-4">
+                            <li><strong>Lexical Analysis</strong>: Tokens, lexemes, patterns; Lexical errors; Finite automata for scanners (lex tool basics)</li>
+                            <li><strong>Parsing</strong>: Top-down (recursive descent, LL(1)); Bottom-up (shift-reduce, LR(0), SLR, LALR, CLR); Parse tables, conflicts (shift-reduce, reduce-reduce); Yacc/bison basics</li>
+                            <li><strong>Syntax-Directed Translation</strong>: S-attributed, L-attributed definitions; Semantic rules, attribute grammars</li>
+                            <li><strong>Runtime Environments</strong>: Activation records, stack allocation; Static/dynamic scoping; Parameter passing (call by value/reference)</li>
+                            <li><strong>Intermediate Code Generation</strong>: Three-address code, quadruples, triples; DAG representation; Backpatching for booleans</li>
+                            <li><strong>Local Optimization</strong>: Peephole optimization; Common optimizations (constant folding, copy propagation)</li>
+                            <li><strong>Data Flow Analyses</strong>: Constant Propagation (Forward data flow); Liveness Analysis (Use-def chains, live variables); Common Subexpression Elimination (Available expressions analysis)</li>
+                        </ul>
+                    </section>
+                    
+                    <section id="os" class="content-section">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">9. Operating System (10-15 Marks)</h2>
+                        <ul class="gate-list text-slate-400 space-y-4">
+                            <li><strong>System Calls</strong>: Types (process control, file manipulation, device management); Implementation (user/kernel mode switch)</li>
+                            <li><strong>Processes</strong>: Process states (new, ready, running, waiting, terminated); Process Control Block (PCB); Context switching</li>
+                            <li><strong>Threads</strong>: User/kernel threads; Multithreading models (many-to-one, one-to-one, many-to-many); Thread libraries (pthreads)</li>
+                            <li><strong>Inter-Process Communication</strong>: Shared memory, message passing; Pipes, signals, semaphores</li>
+                            <li><strong>Concurrency and Synchronization</strong>: Race conditions, critical sections; Peterson's solution, mutex locks; Semaphores (binary, counting; wait/signal); Monitors</li>
+                            <li><strong>Deadlock</strong>: Necessary conditions (mutual exclusion, hold-and-wait, no preemption, circular wait); Prevention/avoidance (Banker's algorithm); Detection (resource allocation graph); Recovery (process termination, resource preemption)</li>
+                            <li><strong>CPU and I/O Scheduling</strong>: CPU Scheduling Algorithms (FCFS, SJF, priority, round-robin, multilevel queue/feedback); Preemptive/non-preemptive; I/O Scheduling (FCFS, SSTF, SCAN, C-SCAN, LOOK)</li>
+                            <li><strong>Memory Management and Virtual Memory</strong>: Logical/physical addressing; Contiguous allocation (fixed/variable partitioning, fragmentation); Paging (page tables, TLB, inverted page tables); Segmentation (with/without paging); Demand paging, page replacement (FIFO, LRU, optimal); Thrashing, working set model</li>
+                            <li><strong>File Systems</strong>: File attributes, operations (create, read, write, delete); Directory structures (single-level, two-level, tree, acyclic graph); Allocation methods (contiguous, linked, indexed); Free space management (bitmaps, linked lists)</li>
+                        </ul>
+                    </section>
+
+                    <section id="databases" class="content-section">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">10. Databases (10-15 Marks)</h2>
+                        <ul class="gate-list text-slate-400 space-y-4">
+                            <li><strong>ER-Model</strong>: Entities, attributes (simple/composite, single/multivalued, derived); Relationships (one-to-one, one-to-many, many-to-many); Participation (total/partial), cardinality; Weak entities, generalization/specialization; ER diagrams to relational schema mapping</li>
+                            <li><strong>Relational Model</strong>
+                                <ul class="mt-2 space-y-1">
+                                    <li><strong>Relational Algebra</strong>: Operations (select, project, union, intersection, difference, Cartesian product, join, division); Extended operations (rename, aggregate)</li>
+                                    <li><strong>Tuple Calculus</strong>: Domain/tuple variables; Quantifiers in queries</li>
+                                    <li><strong>SQL</strong>: DDL (create, alter, drop); DML (select, insert, update, delete); DQL (queries with where, group by, having, order by); Joins (inner, outer, natural, cross); Subqueries, views, triggers, stored procedures; Aggregate functions (count, sum, avg, min, max)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Integrity Constraints</strong>: Key constraints (primary, candidate, super, foreign); Domain constraints, referential integrity; Check constraints, assertions</li>
+                            <li><strong>Normal Forms</strong>: Functional dependencies (full/partial, trivial/non-trivial); 1NF (atomic values); 2NF (no partial dependencies); 3NF (no transitive dependencies); BCNF (every determinant is superkey); 4NF (no multivalued dependencies); 5NF (no join dependencies); Decomposition (lossless, dependency-preserving)</li>
+                            <li><strong>File Organization</strong>: Sequential, heap, hashed, clustered; Multilevel indexing</li>
+                            <li><strong>Indexing</strong>
+                                <ul class="mt-2 space-y-1">
+                                    <li>Primary/secondary/clustered indexes</li>
+                                    <li><strong>B Trees</strong>: Order, insertion/deletion, search; Height-balanced, split/merge</li>
+                                    <li><strong>B+ Trees</strong>: Leaf/internal nodes, sequential access; Advantages over B trees</li>
+                                </ul>
+                            </li>
+                            <li><strong>Transactions</strong>: ACID properties (Atomicity, Consistency, Isolation, Durability); Transaction states (active, partially committed, committed, aborted); Recovery (log-based, checkpointing)</li>
+                            <li><strong>Concurrency Control</strong>: Schedules (serial, serializable, conflict/cascade-less); Conflict serializability (precedence graph); Locking (shared/exclusive, two-phase locking: growing/shrinking); Deadlock handling in concurrency; Timestamp ordering (basic, Thomas write rule); Multiversion concurrency control</li>
+                        </ul>
+                    </section>
+
+                    <section id="cn" class="content-section">
+                        <h2 class="text-3xl font-bold mb-4 text-blue-400">11. Computer Networks (10-15 Marks)</h2>
+                        <ul class="gate-list text-slate-400 space-y-4">
+                            <li><strong>Concept of Layering</strong>
+                                <ul class="mt-2 space-y-1">
+                                    <li><strong>OSI Model</strong>: 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application</li>
+                                    <li><strong>TCP/IP Protocol Stacks</strong>: 4/5 layers: Link, Internet, Transport, Application; Comparison with OSI</li>
+                                </ul>
+                            </li>
+                            <li><strong>Basics of Packet, Circuit, and Virtual Circuit-Switching</strong>: Packet switching (datagram, virtual circuit); Circuit switching (dedicated path); Trade-offs (setup time, bandwidth utilization)</li>
+                            <li><strong>Data Link Layer</strong>
+                                <ul class="mt-2 space-y-1">
+                                    <li><strong>Framing</strong>: Character count, bit stuffing, byte stuffing</li>
+                                    <li><strong>Error Detection</strong>: Parity bits, checksum, CRC (polynomial codes)</li>
+                                    <li><strong>Medium Access Control</strong>: ALOHA (pure/slotted), CSMA (1-persistent, non-persistent, p-persistent); CSMA/CD (Ethernet collision detection); Token ring, token bus</li>
+                                    <li><strong>Ethernet Bridging</strong>: Spanning tree protocol (STP) for loops; VLANs</li>
+                                </ul>
+                            </li>
+                            <li><strong>Routing Protocols</strong>: Shortest Path (Dijkstra, Bellman-Ford); Flooding (Selective flooding); Distance Vector (RIP, count-to-infinity problem); Link State Routing (OSPF, link state packets)</li>
+                            <li><strong>Fragmentation and IP Addressing</strong>: IP datagram fragmentation (MTU, offset, flags); IPv4 (Header fields, Addressing); CIDR Notation (VLSM, Supernetting)</li>
+                            <li><strong>Basics of IP Support Protocols</strong>: ARP (Address Resolution Protocol: IP to MAC); DHCP (Dynamic Host Configuration Protocol: IP assignment); ICMP (Internet Control Message Protocol: ping, traceroute, error reporting)</li>
+                            <li><strong>Network Address Translation (NAT)</strong>: Static/dynamic NAT, port address translation (PAT); Overloading for IPv4 shortage</li>
+                            <li><strong>Transport Layer</strong>
+                                <ul class="mt-2 space-y-1">
+                                    <li><strong>Flow Control</strong>: Sliding window protocol, go-back-N, selective repeat</li>
+                                    <li><strong>Congestion Control</strong>: Leaky bucket, token bucket; TCP congestion (slow start, congestion avoidance, fast retransmit/recovery)</li>
+                                    <li><strong>UDP</strong>: Connectionless, header (source/dest port, length, checksum)</li>
+                                    <li><strong>TCP</strong>: Connection-oriented, 3-way handshake, 4-way close; Header (sequence/ack numbers, flags: SYN/ACK/FIN/RST); Reliable delivery (retransmission, timers); Sockets (Socket API: bind, listen, accept, connect)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Application Layer Protocols</strong>: DNS (Hierarchical naming, records); SMTP (Email transfer); HTTP (Methods, status codes); FTP (Control/data connections, active/passive modes); Email (Protocols: POP3, IMAP); MIME for attachments</li>
+                        </ul>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mainContent = document.querySelector('main');
+            const sections = document.querySelectorAll('main h2, main h3');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const closeMenuButton = document.getElementById('close-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // Chart Configuration
+            const chartConfig = {
+                type: 'doughnut',
+                data: {
+                    labels: ['General Aptitude (15 marks)', 'CS & IT (85 marks)'],
+                    datasets: [{
+                        data: [15, 85],
+                        backgroundColor: [
+                            '#3b82f6',
+                            '#ef4444'
+                        ],
+                        hoverBackgroundColor: [
+                            '#2563eb',
+                            '#dc2626'
+                        ],
+                        borderColor: '#0f172a',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                color: '#cbd5e1'
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'GATE 2026 Mark Distribution',
+                            font: {
+                                size: 16
+                            },
+                            color: '#e2e8f0'
+                        },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + ' marks';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const ctx = document.getElementById('cs-chart').getContext('2d');
+            new Chart(ctx, chartConfig);
+
+            // Logic to highlight active link on scroll
+            function setActiveLink() {
+                let activeId = '';
+                let currentScroll = mainContent.scrollTop;
+
+                sections.forEach(section => {
+                    if (section.offsetTop <= currentScroll + 150) {
+                        activeId = section.id;
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + activeId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            // Mobile menu logic
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.add('is-visible');
+            });
+            
+            closeMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.remove('is-visible');
+            });
+
+            // Close mobile menu when a link is clicked
+            const mobileLinks = document.querySelectorAll('#mobile-nav-links .nav-link');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('is-visible');
+                });
+            });
+
+            mainContent.addEventListener('scroll', setActiveLink);
+            setActiveLink();
+        });
+    </script>
+</body>
+</html>
